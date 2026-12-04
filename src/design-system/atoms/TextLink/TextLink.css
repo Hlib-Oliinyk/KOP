@@ -1,0 +1,42 @@
+.ds-link {
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--easing-standard);
+}
+
+.ds-link:focus-visible {
+  outline: var(--border-width-2) solid var(--color-focus-ring);
+  outline-offset: var(--border-width-1);
+}
+
+.ds-link--with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.ds-link--inherit {
+  color: inherit;
+}
+
+.ds-link--inherit:hover {
+  color: var(--color-primary);
+}
+
+.ds-link--primary {
+  color: var(--color-primary);
+}
+
+.ds-link--primary:hover {
+  color: var(--color-primary-hover);
+}
+
+.ds-link--underline-hover,
+.ds-link--underline-none {
+  text-decoration: none;
+}
+
+.ds-link--underline-hover:hover,
+.ds-link--underline-always {
+  text-decoration: underline;
+}

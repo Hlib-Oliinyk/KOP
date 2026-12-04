@@ -1,0 +1,42 @@
+.ds-control {
+  width: 100%;
+  border: var(--border-width-1) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-tight);
+}
+
+.ds-control--sm {
+  min-height: var(--size-control-sm);
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
+.ds-control--md {
+  min-height: var(--size-control-md);
+  padding: var(--space-1-5) var(--space-2);
+}
+
+.ds-control--lg {
+  min-height: var(--size-control-lg);
+  padding: var(--space-2) var(--space-3);
+}
+
+.ds-control:focus {
+  border-color: var(--color-primary);
+  outline: var(--border-width-2) solid var(--color-focus-ring);
+  outline-offset: 0;
+}
+
+.ds-control[aria-invalid='true'] {
+  border-color: var(--color-danger);
+}
+
+.ds-control:disabled {
+  background: var(--color-surface-subtle);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}

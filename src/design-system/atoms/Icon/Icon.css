@@ -1,0 +1,47 @@
+.ds-icon {
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--stroke-width-icon);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ds-icon--sm {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+
+.ds-icon--md {
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+}
+
+.ds-icon--lg {
+  width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
+}
+
+.ds-icon--filled {
+  fill: currentColor;
+}
+
+.ds-icon--muted {
+  color: var(--color-text-muted);
+}
+
+.ds-icon--primary {
+  color: var(--color-primary);
+}
+
+.ds-icon--success {
+  color: var(--color-success);
+}
+
+.ds-icon--warning {
+  color: var(--color-warning);
+}
+
+.ds-icon--danger {
+  color: var(--color-danger);
+}

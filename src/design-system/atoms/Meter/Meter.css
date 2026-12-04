@@ -1,0 +1,39 @@
+.ds-meter {
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-track);
+}
+
+.ds-meter--sm {
+  height: var(--size-meter-sm);
+}
+
+.ds-meter--md {
+  height: var(--size-meter-md);
+}
+
+.ds-meter__fill {
+  display: block;
+  width: var(--meter-percent);
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--meter-color);
+  transition: width var(--duration-normal) var(--easing-standard);
+}
+
+.ds-meter--primary {
+  --meter-color: var(--color-primary);
+}
+
+.ds-meter--success {
+  --meter-color: var(--color-success);
+}
+
+.ds-meter--warning {
+  --meter-color: var(--color-warning);
+}
+
+.ds-meter--danger {
+  --meter-color: var(--color-danger);
+}

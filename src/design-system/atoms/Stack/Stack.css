@@ -1,0 +1,59 @@
+.ds-stack {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  transition: opacity var(--duration-normal) var(--easing-standard);
+}
+
+.ds-stack--row {
+  flex-direction: row;
+}
+
+.ds-stack--column {
+  flex-direction: column;
+}
+
+.ds-stack--align-start {
+  align-items: flex-start;
+}
+
+.ds-stack--align-center {
+  align-items: center;
+}
+
+.ds-stack--align-end {
+  align-items: flex-end;
+}
+
+.ds-stack--align-baseline {
+  align-items: baseline;
+}
+
+.ds-stack--justify-start {
+  justify-content: flex-start;
+}
+
+.ds-stack--justify-center {
+  justify-content: center;
+}
+
+.ds-stack--justify-end {
+  justify-content: flex-end;
+}
+
+.ds-stack--justify-between {
+  justify-content: space-between;
+}
+
+.ds-stack--wrap {
+  flex-wrap: wrap;
+}
+
+.ds-stack--grow {
+  flex: 1 1 var(--size-grid-item-sm);
+}
+
+.ds-stack--busy {
+  opacity: var(--opacity-busy);
+}

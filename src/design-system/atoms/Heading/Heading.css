@@ -1,0 +1,22 @@
+.ds-heading {
+  margin: 0;
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.ds-heading--sm {
+  font-size: var(--font-size-lg);
+}
+
+.ds-heading--md {
+  font-size: var(--font-size-2xl);
+}
+
+.ds-heading--lg {
+  font-size: var(--font-size-3xl);
+}
+
+.ds-heading--xl {
+  font-size: var(--font-size-4xl);
+}

@@ -1,0 +1,26 @@
+.ds-grid {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-grid--min-sm {
+  --grid-min-item: var(--size-grid-item-sm);
+}
+
+.ds-grid--min-md {
+  --grid-min-item: var(--size-grid-item-md);
+}
+
+.ds-grid--min-lg {
+  --grid-min-item: var(--size-grid-item-lg);
+}
+
+.ds-grid--stretch {
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--grid-min-item), 100%), 1fr));
+}
+
+.ds-grid--fill {
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--grid-min-item), 100%), 1fr));
+}

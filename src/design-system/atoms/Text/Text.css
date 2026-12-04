@@ -1,0 +1,95 @@
+.ds-text {
+  margin: 0;
+  line-height: var(--line-height-base);
+}
+
+.ds-text--xs {
+  font-size: var(--font-size-xs);
+}
+
+.ds-text--sm {
+  font-size: var(--font-size-sm);
+}
+
+.ds-text--md {
+  font-size: var(--font-size-md);
+}
+
+.ds-text--lg {
+  font-size: var(--font-size-lg);
+}
+
+.ds-text--xl {
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-tight);
+}
+
+.ds-text--2xl {
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-tight);
+}
+
+.ds-text--3xl {
+  font-size: var(--font-size-3xl);
+  line-height: var(--line-height-tight);
+}
+
+.ds-text--tone-default {
+  color: var(--color-text);
+}
+
+.ds-text--tone-inherit {
+  color: inherit;
+}
+
+.ds-text--tone-muted {
+  color: var(--color-text-muted);
+}
+
+.ds-text--tone-primary {
+  color: var(--color-primary);
+}
+
+.ds-text--tone-success {
+  color: var(--color-success);
+}
+
+.ds-text--tone-warning {
+  color: var(--color-warning-text);
+}
+
+.ds-text--tone-danger {
+  color: var(--color-danger);
+}
+
+.ds-text--weight-regular {
+  font-weight: var(--font-weight-regular);
+}
+
+.ds-text--weight-medium {
+  font-weight: var(--font-weight-medium);
+}
+
+.ds-text--weight-semibold {
+  font-weight: var(--font-weight-semibold);
+}
+
+.ds-text--weight-bold {
+  font-weight: var(--font-weight-bold);
+}
+
+.ds-text--align-start {
+  text-align: start;
+}
+
+.ds-text--align-center {
+  text-align: center;
+}
+
+.ds-text--align-end {
+  text-align: end;
+}
+
+.ds-text--numeric {
+  font-variant-numeric: tabular-nums;
+}

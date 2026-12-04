@@ -1,0 +1,25 @@
+.ds-list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-list--column {
+  flex-direction: column;
+}
+
+.ds-list--row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.ds-list__item {
+  min-width: 0;
+}
+
+.ds-list--divided > .ds-list__item {
+  padding-bottom: var(--space-2);
+  border-bottom: var(--border-width-1) solid var(--color-border-subtle);
+}

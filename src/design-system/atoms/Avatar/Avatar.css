@@ -1,0 +1,29 @@
+.ds-avatar {
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.ds-avatar--sm {
+  width: var(--size-avatar-sm);
+  height: var(--size-avatar-sm);
+}
+
+.ds-avatar--md {
+  width: var(--size-avatar-md);
+  height: var(--size-avatar-md);
+}
+
+.ds-avatar--lg {
+  width: var(--size-avatar-lg);
+  height: var(--size-avatar-lg);
+}
+
+.ds-avatar--xl {
+  width: var(--size-avatar-xl);
+  height: var(--size-avatar-xl);
+}
+
+.ds-avatar--framed {
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-sunken);
+}
