@@ -1,0 +1,27 @@
+.ds-gap-0 {
+  gap: var(--space-0);
+}
+
+.ds-gap-1 {
+  gap: var(--space-1);
+}
+
+.ds-gap-2 {
+  gap: var(--space-2);
+}
+
+.ds-gap-3 {
+  gap: var(--space-3);
+}
+
+.ds-gap-4 {
+  gap: var(--space-4);
+}
+
+.ds-gap-6 {
+  gap: var(--space-6);
+}
+
+.ds-gap-8 {
+  gap: var(--space-8);
+}
