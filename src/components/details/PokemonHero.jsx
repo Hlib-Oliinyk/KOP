@@ -1,4 +1,5 @@
 import { useSelector } from 'react-redux'
+import { Avatar, Badge, Card, DescriptionList, Heading, Stack, Text } from '../../design-system'
 import TypeBadges from '../pokemon/TypeBadges'
 import FavoriteButton from '../favorites/FavoriteButton'
 import { selectIsNormal } from '../../store/settingsSlice'
@@ -14,35 +15,32 @@ function PokemonHero({ pokemon }) {
   ]
 
   return (
-    <section className="widget-card pokemon-hero">
-      {pokemon.image && <img className="pokemon-hero-image" src={pokemon.image} alt={pokemon.name} />}
+    <Card as="section" padding="md">
+      <Stack direction="row" gap={6} align="center" wrap>
+        {pokemon.image && <Avatar src={pokemon.image} alt={pokemon.name} size="xl" framed loading="eager" />}
 
-      <div className="pokemon-hero-info">
-        <div className="pokemon-hero-top">
-          <p className="pokemon-number">#{String(pokemon.id).padStart(4, '0')}</p>
-          <FavoriteButton pokemon={pokemon} withLabel />
-        </div>
-        <h1 className="pokemon-hero-name">{pokemon.name}</h1>
-        {pokemon.genus && <p className="pokemon-genus">{pokemon.genus}</p>}
+        <Stack gap={2} grow>
+          <Stack direction="row" gap={2} align="center" justify="between" wrap>
+            <Text tone="muted">#{String(pokemon.id).padStart(4, '0')}</Text>
+            <FavoriteButton pokemon={pokemon} withLabel />
+          </Stack>
+          <Heading level={1} size="xl">
+            {pokemon.name}
+          </Heading>
+          {pokemon.genus && <Text tone="muted">{pokemon.genus}</Text>}
 
-        <div className="pokemon-hero-badges">
-          <TypeBadges types={pokemon.types} />
-          {pokemon.isLegendary && <span className="rarity-badge">Легендарний</span>}
-          {pokemon.isMythical && <span className="rarity-badge">Міфічний</span>}
-        </div>
+          <Stack direction="row" gap={2} align="center" wrap>
+            <TypeBadges types={pokemon.types} />
+            {pokemon.isLegendary && <Badge tone="warning">Легендарний</Badge>}
+            {pokemon.isMythical && <Badge tone="warning">Міфічний</Badge>}
+          </Stack>
 
-        {pokemon.description && <p className="pokemon-description">{pokemon.description}</p>}
+          {pokemon.description && <Text>{pokemon.description}</Text>}
 
-        <dl className="pokemon-facts">
-          {facts.map((fact) => (
-            <div key={fact.label}>
-              <dt>{fact.label}</dt>
-              <dd>{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
+          <DescriptionList items={facts} />
+        </Stack>
+      </Stack>
+    </Card>
   )
 }
 

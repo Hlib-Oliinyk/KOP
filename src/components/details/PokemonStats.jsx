@@ -1,3 +1,5 @@
+import { Divider, MetricBar, Panel, Stack } from '../../design-system'
+
 const STAT_LABELS = {
   hp: 'HP',
   attack: 'Атака',
@@ -13,24 +15,15 @@ function PokemonStats({ stats }) {
   const total = stats.reduce((sum, stat) => sum + stat.value, 0)
 
   return (
-    <section className="widget-card">
-      <h3>Характеристики</h3>
-      <dl className="stat-list">
+    <Panel title="Характеристики">
+      <Stack gap={2}>
         {stats.map((stat) => (
-          <div key={stat.key} className="stat-row">
-            <dt>{STAT_LABELS[stat.key] ?? stat.key}</dt>
-            <dd className="stat-value">{stat.value}</dd>
-            <dd className="stat-bar">
-              <span className="stat-bar-fill" style={{ width: `${(stat.value / MAX_STAT_VALUE) * 100}%` }} />
-            </dd>
-          </div>
+          <MetricBar key={stat.key} label={STAT_LABELS[stat.key] ?? stat.key} value={stat.value} max={MAX_STAT_VALUE} />
         ))}
-        <div className="stat-row stat-row--total">
-          <dt>Разом</dt>
-          <dd className="stat-value">{total}</dd>
-        </div>
-      </dl>
-    </section>
+        <Divider />
+        <MetricBar label="Разом" value={total} />
+      </Stack>
+    </Panel>
   )
 }
 

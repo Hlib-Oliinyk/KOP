@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router'
+import { Icon, Stack, Text, TextLink } from '../design-system'
 import PokemonDetails from '../components/details/PokemonDetails'
 import NotFoundState from '../components/status/NotFoundState'
 import { HOME_PATH } from '../routes/paths'
@@ -10,17 +11,21 @@ function PokemonPage() {
   const isValidId = POKEMON_ID_PATTERN.test(id)
 
   return (
-    <div className="pokemon-page">
-      <Link to={HOME_PATH} className="back-link">
-        Назад до списку
-      </Link>
+    <Stack gap={4}>
+      <Stack direction="row">
+        <TextLink as={Link} to={HOME_PATH} tone="primary" startIcon={<Icon name="arrow-left" size="sm" />}>
+          <Text as="span" tone="inherit">
+            Назад до списку
+          </Text>
+        </TextLink>
+      </Stack>
 
       {isValidId ? (
         <PokemonDetails id={id} />
       ) : (
         <NotFoundState title="Покемона не знайдено" message={`"${id}" - некоректний ідентифікатор покемона.`} />
       )}
-    </div>
+    </Stack>
   )
 }
 

@@ -1,37 +1,55 @@
 import { Link } from 'react-router'
+import { Avatar, Card, Icon, List, Panel, Stack, Text } from '../../design-system'
 import { getPokemonPath } from '../../routes/paths'
+
+function EvolutionCard({ evolution }) {
+  return (
+    <Card
+      as={Link}
+      to={getPokemonPath(evolution.id)}
+      padding="sm"
+      interactive
+      selected={evolution.isCurrent}
+      aria-current={evolution.isCurrent || undefined}
+    >
+      <Stack gap={1} align="center">
+        <Avatar src={evolution.image} size="md" />
+        <Text as="span" size="sm" weight={evolution.isCurrent ? 'semibold' : 'regular'}>
+          {evolution.name}
+        </Text>
+      </Stack>
+    </Card>
+  )
+}
 
 function PokemonEvolutions({ stages }) {
   if (stages.length <= 1) {
     return (
-      <section className="widget-card">
-        <h3>Еволюції</h3>
-        <p className="empty-state">Цей покемон не еволюціонує</p>
-      </section>
+      <Panel title="Еволюції">
+        <Text size="sm" tone="muted">
+          Цей покемон не еволюціонує
+        </Text>
+      </Panel>
     )
   }
 
   return (
-    <section className="widget-card">
-      <h3>Еволюції</h3>
-      <ol className="evolution-stages">
-        {stages.map((stage, index) => (
-          <li key={index} className="evolution-stage">
+    <Panel title="Еволюції">
+      <List
+        as="ol"
+        direction="row"
+        items={stages}
+        getKey={(stage, index) => index}
+        renderItem={(stage, index) => (
+          <Stack direction="row" gap={2} align="center" wrap>
+            {index > 0 && <Icon name="arrow-right" tone="muted" size="lg" />}
             {stage.map((evolution) => (
-              <Link
-                key={evolution.id}
-                to={getPokemonPath(evolution.id)}
-                className={evolution.isCurrent ? 'evolution-card evolution-card--current' : 'evolution-card'}
-                aria-current={evolution.isCurrent || undefined}
-              >
-                <img src={evolution.image} alt="" width="72" height="72" loading="lazy" />
-                {evolution.name}
-              </Link>
+              <EvolutionCard key={evolution.id} evolution={evolution} />
             ))}
-          </li>
-        ))}
-      </ol>
-    </section>
+          </Stack>
+        )}
+      />
+    </Panel>
   )
 }
 

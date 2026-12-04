@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import PokemonTypeSelect from './PokemonTypeSelect'
+import { FormField, Grid, Panel, Select } from '../../design-system'
 import PokemonListItems from './PokemonListItems'
 
 const ALL_TYPES = 'Усі'
@@ -8,6 +8,7 @@ function FilteredList({ pokemons, types }) {
   const [selectedType, setSelectedType] = useState(ALL_TYPES)
 
   const activeType = types.includes(selectedType) ? selectedType : ALL_TYPES
+  const typeOptions = [ALL_TYPES, ...types].map((type) => ({ value: type, label: type }))
 
   const filteredPokemons =
     activeType === ALL_TYPES
@@ -15,18 +16,14 @@ function FilteredList({ pokemons, types }) {
       : pokemons.filter((pokemon) => pokemon.types.includes(activeType))
 
   return (
-    <div className="widget-card">
-      <h3>Покемони за типом</h3>
-
-      <PokemonTypeSelect
-        types={types}
-        selectedType={activeType}
-        onSelectType={setSelectedType}
-        allLabel={ALL_TYPES}
-      />
-
+    <Panel title="Покемони за типом">
+      <Grid minItemWidth="sm" stretch={false}>
+        <FormField label="Тип">
+          <Select options={typeOptions} value={activeType} onChange={(event) => setSelectedType(event.target.value)} />
+        </FormField>
+      </Grid>
       <PokemonListItems pokemons={filteredPokemons} />
-    </div>
+    </Panel>
   )
 }
 

@@ -1,4 +1,4 @@
-import KpiCard from './KpiCard'
+import { Grid, StatCard } from '../../design-system'
 import { getMostCommonType, getAverageHp, getUniqueTypes } from '../../utils/pokemonStats'
 
 function PokemonKpis({ pokemons }) {
@@ -8,12 +8,12 @@ function PokemonKpis({ pokemons }) {
   const avgHp = getAverageHp(pokemons)
 
   return (
-    <section className="kpi-row">
-      <KpiCard title="Усього покемонів" value={totalPokemons} change="за поточними фільтрами" changeType="neutral" />
-      <KpiCard title="Кількість типів" value={totalTypes} change="серед вибірки" changeType="neutral" />
-      <KpiCard title={`Тип: ${topType}`} value={topTypeCount} change="покемонів цього типу" changeType="up" />
-      <KpiCard title="Середній HP" value={avgHp} change={`серед ${totalPokemons} покемонів`} changeType="neutral" />
-    </section>
+    <Grid as="section" minItemWidth="sm" gap={3} aria-label="Ключові показники">
+      <StatCard label="Усього покемонів" value={totalPokemons} caption="за поточними фільтрами" />
+      <StatCard label="Кількість типів" value={totalTypes} caption="серед вибірки" />
+      <StatCard label={`Тип: ${topType}`} value={topTypeCount} caption="покемонів цього типу" trend="up" />
+      <StatCard label="Середній HP" value={avgHp} caption={`серед ${totalPokemons} покемонів`} />
+    </Grid>
   )
 }
 

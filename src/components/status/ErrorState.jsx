@@ -1,11 +1,12 @@
+import { Button, StatusMessage } from '../../design-system'
+
 function ErrorState({ message, onRetry }) {
   return (
-    <div className="status-card status-card--error">
-      <p>Помилка: {message}</p>
-      <button className="retry-button" onClick={onRetry}>
-        Спробувати ще раз
-      </button>
-    </div>
+    <StatusMessage
+      variant="error"
+      message={`Помилка: ${message}`}
+      action={<Button onClick={onRetry}>Спробувати ще раз</Button>}
+    />
   )
 }
 

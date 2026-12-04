@@ -1,23 +1,27 @@
+import { CHART_PALETTE, Grid } from '../../design-system'
 import ChartWidget from './ChartWidget'
-import { CHART_COLORS, CHART_IDS } from '../../constants/charts'
+import { CHART_IDS } from '../../constants/charts'
+import { getTypeColor } from '../../theme/pokemonTypeColors'
 import { getStatsChartData, getTypeDistribution } from '../../utils/pokemonStats'
 
-const TYPE_SERIES = [{ key: 'count', label: 'Покемонів', color: CHART_COLORS[0] }]
+const TYPE_SERIES = [{ key: 'count', label: 'Покемонів' }]
 
 const STATS_SERIES = [
-  { key: 'hp', label: 'HP', color: CHART_COLORS[2] },
-  { key: 'attack', label: 'Атака', color: CHART_COLORS[1] },
+  { key: 'hp', label: 'HP', color: CHART_PALETTE[2] },
+  { key: 'attack', label: 'Атака', color: CHART_PALETTE[1] },
 ]
 
 function PokemonCharts({ pokemons }) {
+  const typeData = getTypeDistribution(pokemons).map((row) => ({ ...row, color: getTypeColor(row.type) }))
+
   return (
-    <div className="charts-row">
+    <Grid minItemWidth="lg" gap={3}>
       <ChartWidget
         chartId={CHART_IDS.types}
         title="Розподіл за типами"
         description="Покемон із двома типами враховується в кожному з них"
         types={['bar', 'line', 'pie']}
-        data={getTypeDistribution(pokemons)}
+        data={typeData}
         xKey="type"
         series={TYPE_SERIES}
       />
@@ -30,7 +34,7 @@ function PokemonCharts({ pokemons }) {
         xKey="name"
         series={STATS_SERIES}
       />
-    </div>
+    </Grid>
   )
 }
 

@@ -1,16 +1,23 @@
+import { Badge, List, Panel, Stack, Text } from '../../design-system'
+
 function PokemonAbilities({ abilities }) {
   return (
-    <section className="widget-card">
-      <h3>Здібності</h3>
-      <ul className="ability-list">
-        {abilities.map((ability) => (
-          <li key={ability.name}>
-            {ability.name}
-            {ability.isHidden && <span className="ability-hidden">прихована</span>}
-          </li>
-        ))}
-      </ul>
-    </section>
+    <Panel title="Здібності">
+      <List
+        items={abilities}
+        getKey={(ability) => ability.name}
+        renderItem={(ability) => (
+          <Stack direction="row" gap={2} align="center">
+            <Text as="span">{ability.name}</Text>
+            {ability.isHidden && (
+              <Badge variant="outline" size="sm">
+                прихована
+              </Badge>
+            )}
+          </Stack>
+        )}
+      />
+    </Panel>
   )
 }
 

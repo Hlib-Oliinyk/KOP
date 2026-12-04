@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { useSelector } from 'react-redux'
+import { List, MediaItem, Text, TextLink } from '../../design-system'
 import TypeBadges from '../pokemon/TypeBadges'
 import FavoriteButton from '../favorites/FavoriteButton'
 import { selectIsNormal } from '../../store/settingsSlice'
@@ -9,31 +10,42 @@ import { getPokemonPath } from '../../routes/paths'
 function PokemonListItems({ pokemons }) {
   const isNormal = useSelector(selectIsNormal)
 
+  if (pokemons.length === 0) {
+    return (
+      <Text size="sm" tone="muted">
+        Немає покемонів цього типу
+      </Text>
+    )
+  }
+
   return (
-    <>
-      <ul className="pokemon-list">
-        {pokemons.map((pokemon) => (
-          <li key={pokemon.id}>
-            <div className="pokemon-info">
-              <Link to={getPokemonPath(pokemon.id)} className="pokemon-name pokemon-link">
+    <List
+      items={pokemons}
+      getKey={(pokemon) => pokemon.id}
+      divided
+      renderItem={(pokemon) => (
+        <MediaItem
+          title={
+            <TextLink as={Link} to={getPokemonPath(pokemon.id)}>
+              <Text as="span" tone="inherit">
                 {pokemon.name}
-              </Link>
-              <span className="pokemon-measurements">
-                {formatHeight(pokemon.height, isNormal)}
-                {' · '}
-                {formatWeight(pokemon.weight, isNormal)}
-              </span>
-            </div>
-            <div className="pokemon-list-actions">
+              </Text>
+            </TextLink>
+          }
+          description={
+            <Text as="span" size="xs" tone="muted">
+              {formatHeight(pokemon.height, isNormal)} · {formatWeight(pokemon.weight, isNormal)}
+            </Text>
+          }
+          actions={
+            <>
               <TypeBadges types={pokemon.types} />
               <FavoriteButton pokemon={pokemon} />
-            </div>
-          </li>
-        ))}
-      </ul>
-
-      {pokemons.length === 0 && <p className="empty-state">Немає покемонів цього типу</p>}
-    </>
+            </>
+          }
+        />
+      )}
+    />
   )
 }
 

@@ -1,6 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux'
-import TextField from '../form/TextField'
-import SelectField from '../form/SelectField'
+import { FilterBar, FormField, Input, Select } from '../../design-system'
 import { LIMIT_OPTIONS } from '../../constants/filters'
 import {
   resetFilters,
@@ -29,43 +28,32 @@ function PokemonFilters() {
   ]
 
   return (
-    <form className="widget-card filters-panel" role="search" onSubmit={(event) => event.preventDefault()}>
-      <h3>Пошук і фільтри</h3>
-
-      <div className="filters-fields">
-        <TextField
-          label="Назва"
+    <FilterBar title="Пошук і фільтри" onReset={() => dispatch(resetFilters())} canReset={isDirty}>
+      <FormField label="Назва">
+        <Input
           type="search"
           placeholder="Напр. pika"
           value={filters.search}
-          onChange={(value) => dispatch(setSearch(value))}
+          onChange={(event) => dispatch(setSearch(event.target.value))}
         />
-        <SelectField
-          label="Тип"
+      </FormField>
+      <FormField label="Тип" error={typesError ? 'Не вдалося завантажити список типів' : undefined}>
+        <Select
           options={typeOptions}
           value={filters.type}
-          onChange={(value) => dispatch(setType(value))}
+          onChange={(event) => dispatch(setType(event.target.value))}
           disabled={!types}
+          invalid={typesError}
         />
-        <SelectField
-          label="Кількість"
+      </FormField>
+      <FormField label="Кількість">
+        <Select
           options={limitOptions}
           value={filters.limit}
-          onChange={(value) => dispatch(setLimit(Number(value)))}
+          onChange={(event) => dispatch(setLimit(Number(event.target.value)))}
         />
-      </div>
-
-      {typesError && <p className="form-hint form-hint--error">Не вдалося завантажити список типів</p>}
-
-      <button
-        type="button"
-        className="reset-button"
-        onClick={() => dispatch(resetFilters())}
-        disabled={!isDirty}
-      >
-        Скинути фільтри
-      </button>
-    </form>
+      </FormField>
+    </FilterBar>
   )
 }
 

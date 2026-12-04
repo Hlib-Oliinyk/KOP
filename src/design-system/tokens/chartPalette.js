@@ -1,1 +1,10 @@
-export const CHART_PALETTE = Array.from({ length: 8 }, (_, index) => `var(--color-chart-${index + 1})`)
+export const CHART_PALETTE = [
+  'var(--color-chart-1)',
+  'var(--color-chart-2)',
+  'var(--color-chart-3)',
+  'var(--color-chart-4)',
+  'var(--color-chart-5)',
+  'var(--color-chart-6)',
+  'var(--color-chart-7)',
+  'var(--color-chart-8)',
+]

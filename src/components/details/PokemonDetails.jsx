@@ -1,5 +1,5 @@
+import { Grid, Stack, StatusMessage } from '../../design-system'
 import { useGetPokemonDetailsQuery } from '../../store/pokeApi'
-import LoadingState from '../status/LoadingState'
 import ErrorState from '../status/ErrorState'
 import NotFoundState from '../status/NotFoundState'
 import PokemonHero from './PokemonHero'
@@ -16,18 +16,18 @@ function PokemonDetails({ id }) {
     return <NotFoundState title="Покемона не знайдено" message={`Покемона з id ${id} не існує.`} />
   }
   if (isError) return <ErrorState message={error.message} onRetry={refetch} />
-  if (!pokemon) return <LoadingState message="Завантаження покемона..." />
+  if (!pokemon) return <StatusMessage variant="loading" message="Завантаження покемона..." />
 
   return (
-    <article className="pokemon-details">
+    <Stack as="article" gap={4}>
       <title>{`${pokemon.name} — Pokemon Dashboard`}</title>
       <PokemonHero pokemon={pokemon} />
-      <div className="details-grid">
+      <Grid minItemWidth="lg" gap={4}>
         <PokemonStats stats={pokemon.stats} />
         <PokemonAbilities abilities={pokemon.abilities} />
-      </div>
+      </Grid>
       <PokemonEvolutions stages={pokemon.evolutions} />
-    </article>
+    </Stack>
   )
 }
 

@@ -1,5 +1,3 @@
-import { TYPE_COLORS } from '../constants/charts'
-
 function countTypes(pokemons) {
   return pokemons.flatMap((pokemon) => pokemon.types).reduce((acc, type) => {
     acc[type] = (acc[type] || 0) + 1
@@ -23,7 +21,7 @@ export function getAverageHp(pokemons) {
 
 export function getTypeDistribution(pokemons) {
   return Object.entries(countTypes(pokemons))
-    .map(([type, count]) => ({ type, count, color: TYPE_COLORS[type] }))
+    .map(([type, count]) => ({ type, count }))
     .sort((a, b) => b.count - a.count || a.type.localeCompare(b.type))
 }
 

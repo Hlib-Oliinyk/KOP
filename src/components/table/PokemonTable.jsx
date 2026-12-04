@@ -1,48 +1,74 @@
-import { useState } from 'react'
-import SortableHeader from './SortableHeader'
-import PokemonTableRows from './PokemonTableRows'
+import { Link, useNavigate } from 'react-router'
+import { useSelector } from 'react-redux'
+import { DataTable, Panel, TextLink, useSortState } from '../../design-system'
+import TypeBadges from '../pokemon/TypeBadges'
+import FavoriteButton from '../favorites/FavoriteButton'
+import { selectIsNormal } from '../../store/settingsSlice'
 import { sortPokemons } from '../../utils/sortPokemons'
+import { formatHeight, formatWeight } from '../../utils/units'
+import { getPokemonPath } from '../../routes/paths'
+
+const INITIAL_SORT = { key: 'id', direction: 'asc' }
+
+function getColumns(isNormal) {
+  return [
+    {
+      key: 'favorite',
+      header: 'Обране',
+      hideHeader: true,
+      compact: true,
+      width: 'var(--size-control-lg)',
+      render: (pokemon) => <FavoriteButton pokemon={pokemon} />,
+    },
+    { key: 'id', header: '№', sortable: true, width: '7%' },
+    {
+      key: 'name',
+      header: "Ім'я",
+      sortable: true,
+      width: '21%',
+      render: (pokemon) => (
+        <TextLink as={Link} to={getPokemonPath(pokemon.id)}>
+          {pokemon.name}
+        </TextLink>
+      ),
+    },
+    { key: 'types', header: 'Типи', width: '24%', render: (pokemon) => <TypeBadges types={pokemon.types} /> },
+    { key: 'hp', header: 'HP', sortable: true, width: '10%', render: (pokemon) => pokemon.stats.hp },
+    { key: 'attack', header: 'Атака', sortable: true, width: '10%', render: (pokemon) => pokemon.stats.attack },
+    {
+      key: 'height',
+      header: 'Зріст',
+      sortable: true,
+      width: '14%',
+      render: (pokemon) => formatHeight(pokemon.height, isNormal),
+    },
+    {
+      key: 'weight',
+      header: 'Вага',
+      sortable: true,
+      width: '14%',
+      render: (pokemon) => formatWeight(pokemon.weight, isNormal),
+    },
+  ]
+}
 
 function PokemonTable({ pokemons }) {
-  const [sortField, setSortField] = useState('id')
-  const [sortDirection, setSortDirection] = useState('asc')
-
-  const sortedPokemons = sortPokemons(pokemons, sortField, sortDirection)
-
-  const handleSort = (field) => {
-    if (field === sortField) {
-      setSortDirection((direction) => (direction === 'asc' ? 'desc' : 'asc'))
-    } else {
-      setSortField(field)
-      setSortDirection('asc')
-    }
-  }
-
-  const sortProps = { sortField, sortDirection, onSort: handleSort }
+  const isNormal = useSelector(selectIsNormal)
+  const navigate = useNavigate()
+  const [sort, toggleSort] = useSortState(INITIAL_SORT)
 
   return (
-    <div className="widget-card">
-      <h3>Таблиця покемонів</h3>
-      <div className="table-wrapper">
-        <table className="pokemon-table">
-          <thead>
-            <tr>
-              <th className="favorite-cell">
-                <span className="visually-hidden">Обране</span>
-              </th>
-              <SortableHeader label="№" field="id" {...sortProps} />
-              <SortableHeader label="Ім'я" field="name" {...sortProps} />
-              <th>Типи</th>
-              <SortableHeader label="HP" field="hp" {...sortProps} />
-              <SortableHeader label="Атака" field="attack" {...sortProps} />
-              <SortableHeader label="Зріст" field="height" {...sortProps} />
-              <SortableHeader label="Вага" field="weight" {...sortProps} />
-            </tr>
-          </thead>
-          <PokemonTableRows pokemons={sortedPokemons} />
-        </table>
-      </div>
-    </div>
+    <Panel title="Таблиця покемонів">
+      <DataTable
+        caption="Таблиця покемонів"
+        columns={getColumns(isNormal)}
+        rows={sortPokemons(pokemons, sort.key, sort.direction)}
+        getRowKey={(pokemon) => pokemon.id}
+        sort={sort}
+        onSortChange={toggleSort}
+        onRowClick={(pokemon) => navigate(getPokemonPath(pokemon.id))}
+      />
+    </Panel>
   )
 }
 

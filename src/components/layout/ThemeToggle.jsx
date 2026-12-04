@@ -1,4 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux'
+import { Button } from '../../design-system'
 import { selectTheme, toggleTheme } from '../../store/settingsSlice'
 
 function ThemeToggle() {
@@ -7,9 +8,9 @@ function ThemeToggle() {
   const isDark = theme === 'dark'
 
   return (
-    <button type="button" className="theme-toggle" onClick={() => dispatch(toggleTheme())}>
+    <Button size="sm" shape="pill" onClick={() => dispatch(toggleTheme())}>
       {isDark ? 'Світла тема' : 'Темна тема'}
-    </button>
+    </Button>
   )
 }
 

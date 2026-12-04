@@ -1,12 +1,15 @@
+import { Badge, Stack } from '../../design-system'
+import { getTypeColor, getTypeTextColor } from '../../theme/pokemonTypeColors'
+
 function TypeBadges({ types }) {
   return (
-    <span className="type-badges">
+    <Stack as="span" direction="row" gap={1} wrap>
       {types.map((type) => (
-        <span key={type} className={`type-badge type-badge--${type.toLowerCase()}`}>
+        <Badge key={type} variant="solid" color={getTypeColor(type)} textColor={getTypeTextColor(type)}>
           {type}
-        </span>
+        </Badge>
       ))}
-    </span>
+    </Stack>
   )
 }
 
