@@ -1,0 +1,53 @@
+.ds-chart {
+  width: 100%;
+  min-width: 0;
+  font-size: var(--font-size-xs);
+}
+
+.ds-chart--sm {
+  height: var(--size-chart-sm);
+}
+
+.ds-chart--md {
+  height: var(--size-chart-md);
+}
+
+.ds-chart--lg {
+  height: var(--size-chart-lg);
+}
+
+.ds-chart .recharts-cartesian-axis-tick-value,
+.ds-chart .recharts-pie-label-text {
+  fill: var(--color-text-muted);
+}
+
+.ds-chart .recharts-cartesian-axis-line,
+.ds-chart .recharts-cartesian-grid line {
+  stroke: var(--color-border);
+}
+
+.ds-chart .recharts-cartesian-grid line {
+  stroke-dasharray: var(--stroke-dasharray-grid);
+}
+
+.ds-chart .recharts-line-curve {
+  stroke-width: var(--stroke-width-chart);
+}
+
+.ds-chart .recharts-area-area {
+  fill-opacity: var(--opacity-chart-area);
+}
+
+.ds-chart .recharts-tooltip-cursor {
+  fill: var(--color-surface-hover);
+  stroke: var(--color-border);
+}
+
+.ds-chart .recharts-pie-sector path {
+  stroke: var(--color-surface);
+}
+
+.ds-chart .recharts-surface:focus,
+.ds-chart .recharts-wrapper:focus {
+  outline: none;
+}

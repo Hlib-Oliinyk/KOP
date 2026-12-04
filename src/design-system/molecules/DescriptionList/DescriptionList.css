@@ -1,0 +1,25 @@
+.ds-description-list {
+  display: flex;
+  gap: var(--space-3) var(--space-6);
+  margin: 0;
+}
+
+.ds-description-list--row {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.ds-description-list--column {
+  flex-direction: column;
+}
+
+.ds-description-list__term {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.ds-description-list__details {
+  margin: var(--space-0-5) 0 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}

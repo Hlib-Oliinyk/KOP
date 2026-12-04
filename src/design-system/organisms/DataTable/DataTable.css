@@ -1,0 +1,66 @@
+.ds-table-wrapper {
+  overflow-x: auto;
+}
+
+.ds-table {
+  width: 100%;
+  min-width: var(--size-table-min-width);
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: var(--font-size-md);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-table__header,
+.ds-table__cell {
+  padding: var(--space-2);
+  border-bottom: var(--border-width-1) solid var(--color-border-subtle);
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-table__header {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ds-table__cell--compact {
+  padding-right: 0;
+}
+
+.ds-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ds-table__sort:hover {
+  color: var(--color-text);
+}
+
+.ds-table__sort:focus-visible {
+  outline: var(--border-width-2) solid var(--color-focus-ring);
+}
+
+.ds-table__row--clickable {
+  cursor: pointer;
+}
+
+.ds-table__row--clickable:hover .ds-table__cell {
+  background: var(--color-surface-hover);
+}
+
+.ds-table__empty {
+  color: var(--color-text-muted);
+  text-align: center;
+}
